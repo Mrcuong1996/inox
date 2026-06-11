@@ -1,0 +1,1 @@
+import{j as t,L as n}from"./index-C3AOtyD9.js";const e=()=>t.jsxs("div",{className:"container-page section text-center",children:[t.jsx("h1",{className:"text-3xl font-black text-primary mb-4",children:"Không tìm thấy sản phẩm"}),t.jsx(n,{to:"/san-pham",className:"btn-primary",children:"Xem tất cả sản phẩm"})]});export{e as notFoundComponent};

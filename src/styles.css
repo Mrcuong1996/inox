@@ -1,0 +1,108 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-steel: var(--steel);
+  --color-steel-dark: var(--steel-dark);
+  --color-zalo: var(--zalo);
+  --color-call: var(--call);
+  --font-display: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.03 250);
+
+  /* Brand: deep navy blue */
+  --primary: oklch(0.32 0.09 255);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Inox silver */
+  --steel: oklch(0.86 0.005 250);
+  --steel-dark: oklch(0.55 0.01 250);
+
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.22 0.05 255);
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.48 0.02 250);
+  --accent: oklch(0.55 0.14 245);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 250);
+  --border: oklch(0.91 0.01 250);
+  --input: oklch(0.91 0.01 250);
+  --ring: oklch(0.32 0.09 255);
+
+  --call: oklch(0.62 0.18 145);
+  --zalo: oklch(0.62 0.18 230);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.22 0.07 255) 0%, oklch(0.32 0.09 255) 50%, oklch(0.45 0.1 240) 100%);
+  --gradient-steel: linear-gradient(135deg, oklch(0.92 0.005 250) 0%, oklch(0.78 0.008 250) 50%, oklch(0.88 0.005 250) 100%);
+  --shadow-card: 0 4px 20px -8px oklch(0.22 0.07 255 / 0.15);
+  --shadow-elevated: 0 10px 40px -12px oklch(0.22 0.07 255 / 0.25);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; }
+}
+
+@layer components {
+  .container-page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground px-5 py-3 font-semibold transition hover:opacity-90;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary text-primary px-5 py-3 font-semibold transition hover:bg-primary hover:text-primary-foreground;
+  }
+  .btn-call {
+    background-color: var(--call); color: white;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold transition hover:opacity-90;
+  }
+  .btn-zalo {
+    background-color: var(--zalo); color: white;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold transition hover:opacity-90;
+  }
+  .section { @apply py-16 md:py-24; }
+  .hero-gradient { background: var(--gradient-hero); }
+  .steel-gradient { background: var(--gradient-steel); }
+}
